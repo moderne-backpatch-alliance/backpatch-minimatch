@@ -6,9 +6,12 @@ import { Minimatch } from '../dist/esm/index.js'
 
 const optimizationLevel = 2
 
-t.test('**/.. splits stop at 100,000 patterns', t => {
-  const p = Array(30).fill('**/../a/b').join('/')
-  t.throws(() => new Minimatch(p, { optimizationLevel }), RangeError)
+t.test('**/.. splits throw over 100,000 patterns', t => {
+  // many short rows stay under the cell limit
+  t.throws(
+    () => new Minimatch('{0..60000}/**/../a/b', { optimizationLevel }),
+    RangeError,
+  )
   t.end()
 })
 
