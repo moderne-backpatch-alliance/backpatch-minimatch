@@ -8,10 +8,7 @@ const optimizationLevel = 2
 
 t.test('**/.. splits stop at 100,000 patterns', t => {
   const p = Array(30).fill('**/../a/b').join('/')
-  // the split pass also bounds the total parts it adds, so long
-  // patterns stop well before the pattern count cap
-  const bounded = new Minimatch(p, { optimizationLevel })
-  t.equal(bounded.set.length, 10320)
+  t.throws(() => new Minimatch(p, { optimizationLevel }), RangeError)
   t.end()
 })
 
