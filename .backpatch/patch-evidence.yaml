@@ -1,0 +1,21 @@
+schema: osera-patch-evidence/0.1.0
+producer: moderne
+release: 9.0.10-backpatch-00001
+baseline: v9.0.9+backpatch.baseline
+fixes:
+  - cve: CVE-2026-118764
+    upstream_fix_url: https://github.com/isaacs/minimatch/commit/77a0f5c4b80bdc641c3c930a1d9edf5ad2db57f8
+    advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-118764
+    patch_commit_url: https://github.com/moderne-backpatch-alliance/backpatch-minimatch/compare/dbb6f36342cf~1...485df1006364
+    basis: adapted
+    artifacts:
+      - minimatch
+    note: "New in this release; upstream's fix in 11.0.1 (77a0f5c, 73f0e1b, 9c6ebb1, 2d5578b), adapted to 9.0.9. It closes the advisory: minimatch has potential denial of service via globparts amplification."
+tests:
+  commit: 485df1006364f31619fbc59f0851ded1b821096a
+  command: tshy, npm pack --ignore-scripts, then tap in the tested tree, one JUnit test per command from its exit status
+  runtime: Node.js v22.16.0, macOS 27.2 arm64
+  report: minimatch-9.0.10-backpatch-00001-tests.zip
+  report_sha256: 25de1b3d107a2e98003c48bc962af18ae6fe69a42be93fb2fb57dff07a60eda8
+  result: pass
+  note: "upstream's tap suite upstream's tests on the tested tree with the packed files laid over at the tested commit: 1 tests, 1 passed, 0 failed, 0 skipped. The CVE tests (test/preprocess-limits.ts test/preprocess-cells-limit.ts), with this release's production lines reverted at the tested commit: 1 tests, 0 passed, 1 failed, 0 skipped; with them: 1 tests, 1 passed, 0 failed, 0 skipped. Built with tshy (dist/ from src/), npm pack --ignore-scripts in a directory named minimatch, 43 of npmjs's 53 files for 9.0.9 are identical; the rest are README.md, dist/commonjs/index.d.ts, dist/commonjs/index.d.ts.map, dist/commonjs/index.js, dist/commonjs/index.js.map, dist/esm/index.d.ts, dist/esm/index.d.ts.map, dist/esm/index.js, dist/esm/index.js.map, package.json. The archive's file-origins.yaml maps each packaged file to the commit, or names its inputs and build."
